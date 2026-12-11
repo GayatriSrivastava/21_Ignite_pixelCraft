@@ -16,20 +16,31 @@
 <body>
 
     <header class="navbar">
+        <button class="drawer-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-drawer">
+            <span></span><span></span><span></span>
+        </button>
 
         <a href="../index.html" class="logo">
             <span class="logo-icon">✈</span> AeroSync
         </a>
 
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="../dashboard/dashboard.html">Dashboard</a>
+        <nav class="site-drawer" id="site-drawer" aria-label="Main navigation" aria-hidden="true" inert>
+            <div class="drawer-heading"><strong>AeroSync</strong></div>
+            <a href="../dashboard/dashboard.html">Overview</a>
             <a href="../bottleneck-radar/bottleneck-radar.html">Bottleneck Radar</a>
-            <a href="contact.html" class="active-nav">Contact</a>
-            <a href="../feedback/feedback.html">Feedback</a>
+            <a href="../aircraft-360/aircraft-360.html">Aircraft 360°</a>
+            <a href="../team-pulse/team-pulse.html">Team Pulse</a>
+            <a href="../timeline/timeline.html">Timeline</a>
+            <a href="../notifications/notifications.html">Notification</a>
+            <a href="contact.html" class="active-nav">Contact Desk</a>
+            <a href="../feedback/feedback.html">Crew Reviews</a>
+            <div class="sidebar-footer">
+                <p class="sidebar-tagline">On Time. Every Time.</p>
+                <a href="../authentication/login.html" class="logout-link">← Switch Role / Logout</a>
+            </div>
         </nav>
 
-        <a href="../authentication/login.html" class="nav-button">Log In</a>
+        <button class="drawer-backdrop" type="button" aria-label="Close navigation"></button>
 
     </header>
 
@@ -39,19 +50,19 @@
         <section class="contact-info">
 
             <span class="eyebrow">24/7 AIRPORT OPERATIONS DESK</span>
-            <h1>Connect With the AeroSync Team</h1>
+            <h1>Contact Desk</h1>
             <p>Have questions about deploying AeroSync across gates, ground crews, or airline stations? Reach our coordination specialists directly.</p>
 
             <div class="info-cards">
 
                 <div class="info-box">
                     <strong>Operations Support Desk</strong>
-                    <p>support@aerosync.aero</p>
+                    <p><a href="mailto:support@aerosync.aero">support@aerosync.aero</a></p>
                 </div>
 
                 <div class="info-box">
                     <strong>Airport Onboarding Hotline</strong>
-                    <p>+91 1800-204-8890 (24×7)</p>
+                    <p><a href="tel:+9118002048890">+91 1800-204-8890 (24/7)</a></p>
                 </div>
 
                 <div class="info-box">
@@ -86,17 +97,29 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="contact-department">Department</label>
+                    <select id="contact-department" required>
+                        <option value="Operations">Operations</option>
+                        <option value="Catering">Catering</option>
+                        <option value="Cabin cleaning">Cabin cleaning</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Refueling">Refueling</option>
+                        <option value="Baggage and ramp">Baggage and ramp</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
                     <label for="contact-message">How can we help?</label>
                     <textarea id="contact-message" rows="4" placeholder="Tell us about your turnaround teams or operational needs." required></textarea>
                 </div>
 
                 <button type="submit" class="primary-button full-width">
-                    Submit Inquiry →
+                    Prepare Email Inquiry →
                 </button>
 
             </form>
 
-            <div id="contact-status" class="status-area"></div>
+            <div id="contact-status" class="status-area" aria-live="polite"></div>
 
         </section>
 

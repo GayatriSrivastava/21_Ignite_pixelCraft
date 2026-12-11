@@ -41,7 +41,7 @@ button {
 /* Sidebar */
 
 .sidebar {
-    width: 214px;
+    width: 230px;
     background: var(--navy);
     color: white;
     display: flex;
@@ -126,8 +126,8 @@ button {
 /* Main */
 
 .main-content {
-    margin-left: 214px;
-    width: calc(100% - 214px);
+    margin-left: 230px;
+    width: calc(100% - 230px);
     min-width: 0;
 }
 

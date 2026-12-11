@@ -10,6 +10,18 @@ const roleMeta = {
     gate: { name: "Gate Staff", initials: "GS", access: "Edit: Boarding Only" }
 };
 
+const workspaceMeta = {
+    operations: { taskRole: null, title: "Fleet coordination desk", description: "Coordinate readiness, blockers, and team handoffs across the active fleet.", openLabel: "Fleet actions", action: "Open Bottleneck Radar", href: "../bottleneck-radar/bottleneck-radar.html" },
+    ground: { taskRole: "ground", title: "Gate & arrival flow", description: "Keep aircraft arrival, docking, and passenger deboarding moving between gate teams.", openLabel: "Ground actions", action: "Open Aircraft 360°", href: "../aircraft-360/aircraft-360.html" },
+    fuel: { taskRole: "fuel", title: "Refueling queue", description: "Prioritize aircraft waiting for fuel service and share clear completion handoffs.", openLabel: "Fuel actions", action: "Open Aircraft 360°", href: "../aircraft-360/aircraft-360.html" },
+    cleaning: { taskRole: "cleaning", title: "Cabin readiness checks", description: "Track cabin cleaning progress and surface access delays before boarding handoff.", openLabel: "Cabin actions", action: "Open Team Pulse", href: "../team-pulse/team-pulse.html" },
+    catering: { taskRole: "catering", title: "Galley service queue", description: "Focus on catering uplift, service completion, and the boarding handoff for each aircraft.", openLabel: "Catering actions", action: "Open Team Pulse", href: "../team-pulse/team-pulse.html" },
+    baggage: { taskRole: "baggage", title: "Baggage loading flow", description: "Follow baggage handling, belt equipment blockers, and aircraft loading readiness.", openLabel: "Ramp actions", action: "Open Bottleneck Radar", href: "../bottleneck-radar/bottleneck-radar.html" },
+    engineering: { taskRole: "engineering", title: "Maintenance & technical holds", description: "Review maintenance checks and communicate technical status to downstream teams.", openLabel: "Maintenance actions", action: "Open Turnaround Timeline", href: "../timeline/timeline.html" },
+    safety: { taskRole: "safety", title: "Safety inspection queue", description: "Track inspection tasks and keep final clearance handoffs visible to operations.", openLabel: "Inspection actions", action: "Open Turnaround Timeline", href: "../timeline/timeline.html" },
+    gate: { taskRole: "gate", title: "Boarding readiness", description: "Coordinate boarding starts against cabin, baggage, and departure readiness milestones.", openLabel: "Boarding actions", action: "Open Escalation Log", href: "../notifications/notifications.html" }
+};
+
 
 const flights = [
     {
@@ -256,9 +268,72 @@ function openWhyModal(item, rank) {
 }
 
 
+function renderRoleWorkspace(activeRole) {
+    const workspace = workspaceMeta[activeRole] || workspaceMeta.operations;
+    const titleEl = document.getElementById("workspace-title");
+    const descriptionEl = document.getElementById("workspace-description");
+    const actionEl = document.getElementById("workspace-action");
+    const openCountEl = document.getElementById("workspace-open-count");
+    const delayedCountEl = document.getElementById("workspace-delayed-count");
+    const openLabelEl = document.getElementById("workspace-open-label");
+    const workItemsEl = document.getElementById("role-work-items");
+
+    titleEl.textContent = workspace.title;
+    descriptionEl.textContent = workspace.description;
+    actionEl.textContent = workspace.action + " →";
+    actionEl.href = workspace.href;
+    openLabelEl.textContent = workspace.openLabel;
+
+    const openTasks = [];
+    flights.forEach(function (flight) {
+        flight.tasks.forEach(function (task) {
+            if ((!workspace.taskRole || task.role === workspace.taskRole) && task.status !== "Done") {
+                openTasks.push({ flight: flight, task: task });
+            }
+        });
+    });
+    openTasks.sort(function (a, b) {
+        if (a.task.status === "Dly" && b.task.status !== "Dly") return -1;
+        if (b.task.status === "Dly" && a.task.status !== "Dly") return 1;
+        return a.flight.minsLeft - b.flight.minsLeft;
+    });
+
+    openCountEl.textContent = String(openTasks.length);
+    delayedCountEl.textContent = String(openTasks.filter(function (item) { return item.task.status === "Dly"; }).length);
+    workItemsEl.textContent = "";
+
+    if (openTasks.length === 0) {
+        const clear = document.createElement("p");
+        clear.className = "role-work-empty";
+        clear.textContent = "No open tasks in this view. Check the shared board for upcoming handoffs.";
+        workItemsEl.appendChild(clear);
+        return;
+    }
+
+    openTasks.slice(0, 3).forEach(function (item) {
+        const row = document.createElement("a");
+        row.className = "role-work-item";
+        row.href = "../aircraft-360/aircraft-360.html";
+        const taskInfo = document.createElement("span");
+        const flightLine = document.createElement("strong");
+        flightLine.textContent = item.flight.code + " · " + item.flight.stand;
+        const taskLine = document.createElement("small");
+        taskLine.textContent = item.task.name;
+        taskInfo.append(flightLine, taskLine);
+        const status = document.createElement("span");
+        status.className = "role-task-status" + (item.task.status === "Dly" ? " is-delayed" : "");
+        status.textContent = item.task.status === "Dly" ? "Delayed" : item.task.status === "WIP" ? "In progress" : "Pending";
+        row.append(taskInfo, status);
+        workItemsEl.appendChild(row);
+    });
+}
+
+
 function renderAll() {
     const activeRole = roleSelect.value;
     const roleInfo = roleMeta[activeRole] || roleMeta.operations;
+
+    renderRoleWorkspace(activeRole);
 
     roleInitials.textContent = roleInfo.initials;
     roleDisplayName.textContent = roleInfo.name;

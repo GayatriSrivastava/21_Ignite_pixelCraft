@@ -859,3 +859,44 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+.role-workspace {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.05fr) minmax(150px, .55fr) minmax(260px, 1.1fr);
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 22px 24px;
+    color: #fff;
+    background: linear-gradient(115deg, #173B5E, #205C87);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(23,59,94,.12);
+}
+.role-workspace-label { display: block; margin-bottom: 6px; color: #9ED3F2; font-size: 10px; font-weight: 800; letter-spacing: 1.1px; }
+.role-workspace-copy h1 { font-size: 21px; line-height: 1.25; }
+.role-workspace-copy p { max-width: 430px; margin: 7px 0 12px; color: #D5E5F1; font-size: 12px; }
+.workspace-action { display: inline-block; color: #fff; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.65); padding-bottom: 2px; }
+.role-workspace-stats { display: flex; gap: 12px; }
+.role-workspace-stats > div { min-width: 90px; padding: 13px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; }
+.role-workspace-stats strong, .role-workspace-stats span { display: block; }
+.role-workspace-stats strong { font-size: 25px; line-height: 1.1; }
+.role-workspace-stats span { margin-top: 5px; color: #D5E5F1; font-size: 10px; }
+.role-work-items { display: flex; flex-direction: column; gap: 7px; }
+.role-work-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 8px; color: #173B5E; background: #fff; }
+.role-work-item strong, .role-work-item small { display: block; }
+.role-work-item strong { font-size: 11px; }
+.role-work-item small { margin-top: 2px; color: #718096; font-size: 10px; }
+.role-task-status { flex: 0 0 auto; padding: 4px 7px; border-radius: 20px; background: #FFF3D8; color: #9A6710; font-size: 9px; font-weight: 800; }
+.role-task-status.is-delayed { background: #FDE8E7; color: #B6423B; }
+.role-work-empty { padding: 14px; border: 1px dashed rgba(255,255,255,.45); border-radius: 8px; color: #D5E5F1; font-size: 12px; }
+
+@media (max-width: 1050px) {
+    .role-workspace { grid-template-columns: 1fr 1fr; }
+    .role-work-items { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .role-workspace { grid-template-columns: 1fr; padding: 18px; }
+    .role-workspace-stats { order: 2; }
+    .role-work-items { grid-column: auto; display: flex; }
+}

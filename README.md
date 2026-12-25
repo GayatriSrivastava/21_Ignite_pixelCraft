@@ -19,8 +19,6 @@ Instead of tracking isolated tasks, AeroSync focuses on how different teams and 
 - [How It Works](#-how-it-works)
 - [Technology Stack](#-technology-stack)
 - [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Screenshots](#-screenshots)
 - [Team Contributions](#-team-contributions)
 - [AI-Assisted Development](#-ai-assisted-development)
 - [Current Scope and Limitations](#-current-scope-and-limitations)
@@ -198,69 +196,6 @@ AeroSync/
 *Note: Adjust this example to match the actual folder and file names in the repository.*
 
 ---
-
-## ⚙️ Getting Started
-
-### Prerequisites
-
-- A modern web browser.
-- Visual Studio Code (recommended).
-- Live Server extension for VS Code (optional).
-
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd AeroSync
-```
-
-**3. Open the project**
-
-Open the folder in Visual Studio Code.
-
-**4. Run the website**
-
-Open `index.html` using Live Server, or open the HTML file directly in your browser.
-
-No package installation or backend setup is required for the current frontend prototype.
-
----
-
-## 🖥️ Screenshots
-
-Add screenshots of the actual working website here.
-
-### Landing Page
-
-
-
-### Operations Dashboard
-
-
-
-### Aircraft 360°
-
-
-
-### Team Pulse
-
-
-
-### Bottleneck Radar
-
-
-
-*Replace these image paths with the actual screenshot files committed to the repository.*
-
----
-
 ## 👥 Team Contributions
 
 AeroSync was developed collaboratively. Each team member took ownership of a major part of the planning and design process, while everyone contributed ideas, prompting and code development.
@@ -291,7 +226,6 @@ Beyond their primary responsibilities, all team members contributed to:
 
 AI tools were used as part of our development workflow to support:
 
-- Idea generation and feature refinement.
 - Prompt engineering for website development.
 - UI/UX exploration and design improvements.
 - HTML, CSS and JavaScript development assistance.
